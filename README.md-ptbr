@@ -1,0 +1,39 @@
+-SentinelEDR — Detecção e Resposta em Endpoint (EDR)
+
+Um agente leve de Endpoint Detection & Response (EDR) em tempo real escrito em Python com psutil. Desenvolvido para monitorar novos processos, inspecionar argumentos de linha de comando, detectar uso suspeito de LOLBins (Living-off-the-Land Binaries) e executar Resposta Ativa cirúrgica sem interromper binários legítimos do sistema.
+
+-Funcionalidades:
+
+-Monitoramento em Tempo Real: Rastreia novos processos comparando conjuntos de PIDs ativos (psutil.pids()).
+Linhagem e Telemetria: Extrai nome do executável, linha de comando completa (cmdline) e PID do processo pai (ppid).
+Detecção Comportamental (Abuso de PowerShell): Identifica parâmetros suspeitos usados em evasão e execução de payloads (bypass, -enc, hidden) — mapeado para MITRE ATT&CK T1059.001.
+Resposta Ativa Cirúrgica: Encerra apenas a instância maliciosa (proc.terminate()), mantendo sessões legítimas do powershell.exe intactas.
+Log Forense (UTC): Registra alertas estruturados com timestamps em UTC (alerts.log) para triagem de SOC e resposta a incidentes.
+
+-Requisitos:
+
+Python 3.10+
+psutil
+bash
+pip install psutil
+
+-Como Usar:
+
+Inicie o agente EDR:
+bash
+python sentinelEDR.py
+-(Opcional) Teste a detecção em outro terminal:
+powershell
+powershell.exe -ExecutionPolicy Bypass -Command "Start-Sleep 2"
+Verifique o arquivo alerts.log para conferir o registro forense em UTC:
+text
+[?-?-? ?:? UTC] | [ALERT] powershell.exe (PID: 1234) | Flag: bypass | Cmd: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -Command Start-Sleep 2
+
+-Aviso Legal:
+
+Este projeto foi desenvolvido exclusivamente para fins educacionais e pesquisa defensiva (Blue Team). Teste sempre em ambientes controlados.
+
+-Autores e Co-autores:
+
+-Malzs
+-Gemini Hydrogen
