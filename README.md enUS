@@ -1,0 +1,38 @@
+-SentinelEDR — Lightweight Endpoint Detection & Response
+
+A lightweight, real-time Endpoint Detection & Response (EDR) agent written in Python using psutil. Built to monitor newly spawned processes, inspect command-line arguments, detect suspicious Living-off-the-Land (LOLBin) activity, and perform surgical Active Response without disrupting legitimate system binaries.
+
+Features:
+
+Real-Time Process Monitoring: Tracks newly spawned processes by comparing active PID sets (psutil.pids()).
+Process Lineage & Telemetry: Extracts executable name, full command-line arguments (cmdline), and Parent PID (ppid).
+Behavioral Detection (PowerShell Abuse): Flags suspicious execution parameters commonly used in evasion and payload delivery (bypass, -enc, hidden) — mapped to MITRE ATT&CK T1059.001.
+Surgical Active Response: Terminates only the malicious process instance (proc.terminate()) while keeping legitimate powershell.exe sessions intact.
+Forensic Logging (UTC): Records structured alerts with UTC timestamps (alerts.log) for SOC triage and incident response.
+
+-Requirements:
+
+Python 3.10+
+psutil
+bash
+pip install psutil
+
+-Usage:
+Start the EDR agent:
+bash
+python sentinelEDR.py
+(Optional) Test detection in a separate terminal:
+powershell
+powershell.exe -ExecutionPolicy Bypass -Command "Start-Sleep 2"
+Check alerts.log for the recorded UTC forensic entry:
+text
+[?-?-? ?:?:? UTC] | [ALERT] powershell.exe (PID: 1234) | Flag: bypass | Cmd: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -Command Start-Sleep 2
+
+-Disclaimer:
+
+This project was developed for educational and defensive Blue Team research purposes. Always test in controlled environments.
+
+-Authors and Co-authors:
+
+-Malzs
+-Gemini Hydrogen
